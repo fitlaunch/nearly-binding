@@ -47,6 +47,13 @@ export default async function TemplatePage({ params }: PageProps<"/templates/[sl
       <div className="template-layout">
         <aside className="template-side">
           <NextStep template={template} />
+          <section className="side-box no-print">
+            <h2>Review it clause by clause</h2>
+            <p>Mark each clause and write down questions for an attorney. Your notes stay in this browser.</p>
+            <Link href={`/templates/${template.slug}/review`} className="button">
+              Start a clause review
+            </Link>
+          </section>
           <Details template={template} />
           {template.signingRequirements && (
             <section className="side-box">

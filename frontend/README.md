@@ -5,6 +5,7 @@ The Next.js (TypeScript) front end for Nearly Binding. It has:
 - **Home** (`/`): search box, the fill-in tools, and the template library by area.
 - **Template catalog** (`/templates`): search and filter every template in `../catalog.json`.
 - **Template pages** (`/templates/<name>`): one per template, with its text, source, and license.
+- **Clause review** (`/templates/<name>/review`): go through any template clause by clause, mark each one, and note questions for an attorney.
 - **Mutual NDA creator** (`/mutual-nda`): fill in, edit, print, or download the Common Paper Mutual NDA.
 
 A shared header links them on every page.
@@ -51,17 +52,33 @@ Other commands:
 - **PDF:** [pdfmake](https://pdfmake.github.io/docs/) builds the PDF in the browser from the preview as it stands, edits included. pdfmake was chosen because its PDFs contain real, selectable text (not a picture of the screen), it handles page breaks, tables and a footer on every page, and it needs no server. It loads only when you click **Download PDF**.
 - **Governing law states:** listed once in `src/config/states.ts`. Add a state there and the form, checks and document all pick it up.
 
+## Clause review
+
+1. Open a template and choose **Start a clause review** (or go to `/templates/<name>/review`).
+2. Expand a clause to read it, set its status (Not reviewed, Reviewed, Ask an attorney, Concern), and add a note.
+3. **Export checklist** downloads a Markdown checklist of statuses and notes, with the attorney-review notice. **Print** prints the checklist.
+
+**Privacy:** the review is saved only in this browser (localStorage), per template. Nothing is sent to a server. **Clear review** deletes it.
+
+### How it works
+
+- **Clauses:** `src/lib/review/clauses.ts` splits each template when the site is built: by section headings, else numbered sections, else paragraphs that open in bold (Bonterms, leases), else one clause per paragraph. The text is shown exactly as published; a test checks that no words of any template are lost.
+- **Storage:** `src/lib/review/store.ts` defines a `ReviewStore` interface. Today's `browserReviewStore` uses localStorage; when user accounts and document storage arrive, a server-backed store can be passed to `ReviewWorkspace` instead.
+- **Layout:** follows CLAUDE.md's UI Design System & Responsive Layout Rules. Desktop has a left sidebar (progress, filters, outline), the clause table, and a collapsible right details panel (a slide-over below 1280px). On tablets the sidebar is a drawer. On phones clauses are stacked cards, with a sticky top bar and a bottom action bar.
+- **Design tokens:** the palette is in CSS variables at the top of `src/app/globals.css`; fonts (Inter, Source Serif 4) are self-hosted by `next/font`.
+
 ## Layout
 
 ```
 src/
-├── app/              # Pages: /, /templates, /templates/[slug], /mutual-nda
-├── components/       # SiteHeader, TemplateCatalog, NdaCreator (page logic), NdaForm, DocumentPartView
+├── app/              # Pages: /, /templates, /templates/[slug], /templates/[slug]/review, /mutual-nda
+├── components/       # SiteHeader, TemplateCatalog, NdaCreator (page logic), NdaForm, DocumentPartView, review/ReviewWorkspace
 ├── config/states.ts  # Governing Law states
 └── lib/
     ├── catalog/      # Loading catalog.json, labels for areas and types, search and filters
     ├── document/     # Document model, Markdown parsing, reading the preview back, PDF
-    └── nda/          # Mutual NDA template loading, form values, validation
+    ├── nda/          # Mutual NDA template loading, form values, validation
+    └── review/       # Clause splitting, review storage, checklist export
 ```
 
 Not legal advice: see the [project disclaimer](../README.md#legal-disclaimer).

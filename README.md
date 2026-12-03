@@ -44,7 +44,7 @@ Usage examples and screenshots will be added once the core features are availabl
 
 ```
 nearly-binding/
-├── templates/     # Document templates by area of law (Common Paper and Bonterms agreements, state statutory forms)
+├── templates/     # Document templates by area of law (Common Paper, Bonterms, statutory forms, and openly licensed templates from many publishers; see templates/LICENSE.txt)
 ├── catalog.json   # Index of every template: name, description, file, source
 ├── research/      # Links to official forms, self-help guides, and legal research sources (links.json)
 ├── scripts/       # Helper scripts (formatting, validation, PDF/DOCX export, data import)

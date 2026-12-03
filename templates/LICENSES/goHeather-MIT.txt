@@ -1,0 +1,33 @@
+MIT License
+
+Copyright (c) 2026 2836014 Ontario Inc., operating as goHeather
+
+This licence covers the filing system of this repository: the taxonomy
+(taxonomy.yaml), the scripts, the generated catalog, attribution and schema
+files, the documentation, and the metadata front-matter on each template.
+
+The templates themselves are not covered by it. Each template is reproduced
+under the licence its publisher chose, recorded in the template's "license"
+and "source" fields and credited in ATTRIBUTION.md. The documents goHeather
+wrote, marked "source.name: goHeather", are published under CC BY 4.0.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the covered materials (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use, copy, modify,
+merge, publish, distribute, sublicense, and/or sell copies of the Software,
+and to permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The templates are general forms, not legal advice. Have a qualified lawyer
+review any document before relying on it.

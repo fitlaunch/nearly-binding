@@ -1,34 +1,63 @@
-LICENSE FOR THE CONTENTS OF THIS DIRECTORY
+LICENSES FOR THE CONTENTS OF THIS DIRECTORY
 
-Everything in the templates/ directory is licensed under the Creative
-Commons Attribution 4.0 International License (CC BY 4.0):
+The templates/ directory holds documents from more than one source, and
+each source has its own terms. catalog.json in the project root records
+the source and license of every template.
+
+The rest of the nearly-binding project is under the MIT License in the
+project root.
+
+------------------------------------------------------------------------
+1. COMMON PAPER AGREEMENTS (CC BY 4.0)
+------------------------------------------------------------------------
+
+Folders: confidentiality/, technology-and-software/,
+professional-services/, data-privacy/, business-partnerships/
+
+These documents are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/
 
-This license applies to the templates directory only. The rest of the
-nearly-binding project is under the MIT License in the project root.
-
-ATTRIBUTION
-
-These documents are adapted from the standard agreements published by
-Common Paper (https://commonpaper.com), sourced from their public
-GitHub repositories (https://github.com/CommonPaper):
+They are adapted from the standard agreements published by Common Paper
+(https://commonpaper.com), sourced from their public GitHub
+repositories (https://github.com/CommonPaper):
 
   Mutual-NDA, CSA, Software-License-Agreement, SLA, Pilot-Agreement,
   AI-Addendum, PSA, DPA, BAA, Partnership-Agreement,
   Design-Partner-Agreement
 
 The source repository, file, version, and commit for each document are
-listed in catalog.json in the project root.
+listed in catalog.json.
 
-CHANGES MADE
-
-Nearly Binding modified each document by adding a "Draft for Attorney
-Review - Not Legal Advice" footer and a source and license notice. File
-names were changed and files were grouped into folders by area of law.
-The agreement text itself was not changed.
-
-NO ENDORSEMENT, NO LEGAL ADVICE
+Changes made: Nearly Binding added a "Draft for Attorney Review - Not
+Legal Advice" footer and a source and license notice to each document,
+renamed the files, and grouped them into folders by area of law. The
+agreement text itself was not changed.
 
 Common Paper does not endorse Nearly Binding or these modified versions.
+
+------------------------------------------------------------------------
+2. STATUTORY FORMS (PUBLIC LAW)
+------------------------------------------------------------------------
+
+Folder: estate-planning/
+
+These forms are set out in state statutes. The text of the law is not
+subject to copyright, so these forms may be used freely. Each was copied
+from the official state legislature website; the citation, source URL,
+and retrieval date are in each file's footer and in catalog.json.
+
+Changes made: Nearly Binding changed formatting only (Markdown line
+breaks, bold headings, and in one form empty check boxes) and added a
+"Draft for Attorney Review - Not Legal Advice" footer, a summary of the
+signing requirements, and a source notice. The statutory wording was not
+changed.
+
+Laws change. Check the current statute before relying on any form.
+
+------------------------------------------------------------------------
+NO LEGAL ADVICE
+------------------------------------------------------------------------
+
 These templates are general information, not legal advice. Have a
 licensed attorney review any document before relying on it.

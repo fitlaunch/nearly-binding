@@ -10,21 +10,11 @@ Task rules are in `CLAUDE.md` under **Workflow & Task Rules**. In short: only ac
     - [Specific requirement 2]
 
 ## On Deck Tasks
-- [ ] **TASK-002: Build a dataset of legal document templates from Common Paper**
-  - **Goal:** Use the repos from [Common Paper](https://github.com/CommonPaper) as the source of legal templates that users can retrieve and modify later.
-  - **Description:** One-time data curation task. Common Paper's GitHub account has many repos with legal agreement templates that can be copied and modified under a Creative Commons license.
-    - Review all of Common Paper's repos and retrieve every Markdown template legal agreement.
-    - Save the Markdown files under `/templates`, organized into subfolders by area of law.
-    - Create `catalog.json` in the project root listing each document's name, description, and file path (relative to the project root).
-    - Add a license file in `/templates` stating that its contents are under CC BY 4.0, crediting Common Paper, and noting that the documents were modified (disclaimer footer added).
+- [ ] **TASK-XXX: [On Deck Task — title]**
+  - **Goal:** [Brief description of what Claude should build]
   - **Acceptance Criteria:**
-    - `/templates` is organized into subfolders by area of law.
-    - Every template includes the standard attorney-review disclaimer footer.
-    - `catalog.json` has an entry for every template.
-    - The license file is present and accurate (license confirmed against each source repo).
-  - **Open questions (answer before starting):**
-    - If a repo has several versions of a document, take only the latest?
-    - Convert Common Paper's field references to `[BRACKETED_UPPERCASE]` placeholders, or keep them as-is?
+    - [Specific requirement 1]
+    - [Specific requirement 2]
 
 - [ ] **TASK-003: [Next Setup Task — e.g., Document Checklist & Attorney Questions Template]**
   - **Goal:** [Brief description of what Claude should build]
@@ -39,6 +29,20 @@ Task rules are in `CLAUDE.md` under **Workflow & Task Rules**. In short: only ac
     - [Specific requirement 2]
 
 ## Done
+- [x] **TASK-002: Build a dataset of legal document templates from Common Paper**
+  - **Goal:** Use the repos from [Common Paper](https://github.com/CommonPaper) as the source of legal templates that users can retrieve and modify later.
+  - **Description:** One-time data curation task. Common Paper's GitHub account has many repos with legal agreement templates that can be copied and modified under a Creative Commons license.
+    - Review all of Common Paper's repos and retrieve every Markdown template legal agreement.
+    - Save the Markdown files under `/templates`, organized into subfolders by area of law.
+    - Create `catalog.json` in the project root listing each document's name, description, and file path (relative to the project root).
+    - Add a license file in `/templates` stating that its contents are under CC BY 4.0, crediting Common Paper, and noting that the documents were modified (disclaimer footer added).
+  - **Acceptance Criteria:**
+    - `/templates` is organized into subfolders by area of law.
+    - Every template includes the standard attorney-review disclaimer footer.
+    - `catalog.json` has an entry for every template.
+    - The license file is present and accurate (license confirmed against each source repo).
+  - **Result:** 12 templates from 11 Common Paper repos, in 5 area folders. Each repo held only one version, so no version choice was needed. Common Paper's field references were kept as-is (not converted to `[BRACKETED_UPPERCASE]`).
+
 - [x] **TASK-001: Project Scaffolding & Privacy Guardrails**
   - **Goal:** Set up base folders (`/templates`, `/scripts`, `/drafts`) and ensure `.gitignore` blocks personal/sensitive draft files.
   - **Acceptance Criteria:**

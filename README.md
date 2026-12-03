@@ -44,7 +44,8 @@ Usage examples and screenshots will be added once the core features are availabl
 
 ```
 nearly-binding/
-├── templates/     # Reusable blank document templates and intake forms
+├── templates/     # Document templates by area of law (CC BY 4.0, from Common Paper)
+├── catalog.json   # Index of every template: name, description, file, source
 ├── scripts/       # Helper scripts (formatting, validation, PDF/DOCX export, data import)
 ├── drafts/        # Local working documents with real details (gitignored)
 ├── CLAUDE.md      # Project guide for Claude Code

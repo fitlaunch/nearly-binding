@@ -35,7 +35,12 @@ Add `backend/` and `frontend/` (and update this list) when application code land
 
 ## Coding & Drafting Conventions
 - **Disclaimers:** Include a standard "Draft for Attorney Review — Not Legal Advice" footer on all generated document templates.
-- **Placeholders:** Use consistent `[BRACKETED_UPPERCASE]` formatting for missing facts or fields to be verified with counsel.
+- **Placeholders (templates we write):** Use consistent `[BRACKETED_UPPERCASE]` formatting for missing facts or fields to be verified with counsel.
+- **Placeholders (imported templates):** Keep source files exactly as published; do not convert their fill-in fields. The app converts each source's style into form fields when a user fills in a template:
+  - Common Paper: `<span class="coverpage_link|keyterms_link|orderform_link|businessterms_link">Field</span>` references, plus bracketed defaults on cover pages (e.g., `[1 year(s)]`)
+  - Bonterms: capitalized Key Terms defined on a separate Cover Page
+  - Statutory forms: the statute's own blanks (`____`, `. . . .`, `(…)`, `….(Name)….`), which must not be reworded
+  - Our own templates: `[BRACKETED_UPPERCASE]`
 - **Tone & Clarity:** Plain English; flag ambiguous terms or missing statutory details with `TODO:` comments rather than guessing.
 - **Third-party content:** Keep the source license and attribution with any imported material, and note when it has been modified (e.g., CC BY 4.0 requires both).
 

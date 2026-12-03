@@ -1,0 +1,19 @@
+# Complaint Procedure
+It is the policy of Osio Labs to maintain a harmonious workplace environment that is free of threats to the health, safety, and wellbeing of the people who work here. We encourage our employees to express concerns about work-related issues, including workplace communication, interpersonal conflict, and other working conditions.
+
+We strongly encourage the reporting of all instances of discrimination, harassment, or retaliation. If you believe you have experienced or witnessed harassment or discrimination according to our Harassment Policy or otherwise, even if it’s not about something that’s explicitly covered in our written policies, promptly report the incident to the CEO. If you believe it would be inappropriate to discuss the matter with the CEO, you may bypass the CEO and report directly to the Board.
+
+After receiving a complaint, we may hold a meeting with the employee and any other individuals who may assist in the investigation or resolution of the issue. All discussions related to the grievance will be limited to those involved with, and who can assist with, resolving the issue. Any reported allegations of harassment or discrimination will be investigated promptly, thoroughly, and impartially. To the maximum extent possible, confidentiality will be maintained throughout the investigatory process. 
+
+Osio Labs expressly prohibits retaliation against any individual who reports discrimination or harassment, or assists in investigating such charges. Any form of retaliation is considered a direct violation of this policy and, like discrimination or harassment itself, will be subject to disciplinary action, up to and including termination of employment.
+
+---
+[Next page](05disciplinary.md)  
+[Previous page](03harassment.md)  
+[Table of Contents](../README.md#table-of-contents)
+
+---
+
+**Draft for Attorney Review — Not Legal Advice.** This template is general information provided by Nearly Binding. It is not legal advice and does not create an attorney-client relationship. Have a licensed attorney review it before you rely on it.
+
+*Source: Osio Labs, [original](https://github.com/OsioLabs/emphandbook/blob/main/04emp_conduct/04complaints.md), retrieved 2026-11-14, via the [goHeather open contract library](https://github.com/goheather/contract-templates). License: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Earlier changes noted by goHeather: Text taken verbatim from the Osio Labs employee handbook repository (github.com/OsioLabs/emphandbook), LICENSE: CC0 1.0 Universal. goHeather added nothing and removed nothing. Modified by Nearly Binding: goHeather's metadata header removed and this footer added; the template text is otherwise unchanged. Links to other files in the original may not work here.*

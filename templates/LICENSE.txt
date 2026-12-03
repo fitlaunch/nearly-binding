@@ -103,6 +103,34 @@ changed.
 Laws change. Check the current statute before relying on any form.
 
 ------------------------------------------------------------------------
+4. TEMPLATES IMPORTED VIA GOHEATHER (MANY PUBLISHERS)
+------------------------------------------------------------------------
+
+Folders: real-estate/, employment/, contractors/, corporate/,
+intellectual-property/, and some files in business-partnerships/
+(every catalog.json entry with a "via" field).
+
+These templates were imported from the goHeather open contract library
+(https://github.com/goheather/contract-templates). Each keeps the license
+its original publisher chose: CC0 1.0, public domain, CC BY 4.0, MIT, or
+Apache 2.0. The publisher, original URL, license, and any attribution the
+publisher asks for are recorded:
+  - in each file's footer,
+  - in catalog.json (source_name, source_url, license,
+    source_attribution), and
+  - in templates/ATTRIBUTION.md.
+
+Full license texts are in templates/LICENSES/. goHeather's catalog
+metadata (descriptions and placeholder lists) is used under the MIT
+License in templates/LICENSES/goHeather-MIT.txt.
+
+Changes made: Nearly Binding removed goHeather's metadata header from
+each file and added a "Draft for Attorney Review - Not Legal Advice"
+footer with a source and license notice. Any earlier changes goHeather
+made are quoted in the footer. The template text was not otherwise
+changed.
+
+------------------------------------------------------------------------
 NO LEGAL ADVICE
 ------------------------------------------------------------------------
 

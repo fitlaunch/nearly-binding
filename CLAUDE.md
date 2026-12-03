@@ -44,8 +44,9 @@ Add `backend/` and `frontend/` (and update this list) when application code land
 - Paid profile features must comply with each state's lawyer-advertising rules (WA, OR, CA, ID Rules of Professional Conduct 7.1–7.3). Paid placement must not be presented as a recommendation or referral. Flag open questions with `TODO:` for review.
 
 ## Workflow & Task Rules
-- Read `TASKS.md` at the start of a session when asked to pick up work.
-- Work on **one task at a time**, and only on tasks I request.
-- When a task is complete: mark its checkbox `[x]`, move it to the **Done** section, and leave a blank task of the same format in its place for me to fill in.
-- Make changes on a branch (`feature/...`, `docs/...`, `fix/...`) and open a pull request against `main`.
+- **Tasks live in GitHub Issues** (`fitlaunch/nearly-binding`). There is no task file in the repo.
+- Work on **one issue at a time**, and only on issues I request (e.g., "work on #7"). Read the issue and its comments before starting.
+- If an issue is unclear or its scope changes, ask, and record decisions as a comment on the issue.
+- Make changes on a branch named for the issue (`feature/7-short-name`, `docs/7-short-name`, `fix/7-short-name`) and open a pull request against `main` that includes `Closes #7`, so merging closes the issue.
+- When asked to create an issue, include a short goal, details, and a "Done when" checklist.
 - Do not commit sensitive personal data; confirm `.gitignore` covers `/drafts` and local data files before staging.

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { GOVERNING_LAW_STATES, stateName } from "@/config/states";
 import { AREAS, DOCUMENT_TYPES, typeLabel } from "@/lib/catalog/config";
 import {
@@ -17,29 +17,70 @@ import {
 
 type Props = { templates: TemplateSummary[] };
 
-/** The catalog with its filters read from the URL (e.g. `/templates?area=employment`). */
+/**
+ * The catalog with its filters kept in the URL (e.g. `/templates?area=employment`),
+ * so a filtered view can be bookmarked or shared.
+ */
 export function TemplateCatalogFromUrl({ templates }: Props) {
-  const params = useSearchParams();
-  const initial = filtersFromParams(params);
-  return <TemplateCatalog key={filtersToQuery(initial)} templates={templates} initial={initial} />;
+  const [filters, setFilters] = useUrlFilters();
+  return <CatalogView templates={templates} filters={filters} onChange={setFilters} />;
+}
+
+/** The catalog without the URL: the full list, shown until the URL's filters are known. */
+export function TemplateCatalog({ templates }: Props) {
+  const [filters, setFilters] = useState(NO_FILTERS);
+  return <CatalogView templates={templates} filters={filters} onChange={setFilters} />;
 }
 
 /**
- * Search and filters over the template library. The filters are mirrored into
- * the URL so a filtered view can be bookmarked or shared.
+ * Filters that live in this component and are copied into the URL as they
+ * change. The URL only drives the filters when it changes from outside, such
+ * as a link to `/templates?area=employment` or Back/Forward.
+ *
+ * The copy goes through `history.replaceState`, which Next.js turns into a new
+ * `useSearchParams()` value, sometimes a keystroke or two late. Those echoes of
+ * our own writes are skipped, so they can't remount the form or undo typing.
  */
-export function TemplateCatalog({ templates, initial = NO_FILTERS }: Props & { initial?: CatalogFilters }) {
-  const [filters, setFilters] = useState(initial);
+function useUrlFilters(): [CatalogFilters, (next: CatalogFilters) => void] {
+  const params = useSearchParams();
+  const urlQuery = filtersToQuery(filtersFromParams(params));
+  const [filters, setFilters] = useState(() => filtersFromParams(params));
+  /** Queries written to the URL whose `useSearchParams()` echo hasn't arrived yet. */
+  const pendingWrites = useRef<string[]>([]);
+
+  useEffect(() => {
+    const echo = pendingWrites.current.indexOf(urlQuery);
+    if (echo >= 0) {
+      pendingWrites.current.splice(0, echo + 1);
+      return;
+    }
+    pendingWrites.current = [];
+    setFilters((current) =>
+      filtersToQuery(current) === urlQuery ? current : filtersFromParams(new URLSearchParams(urlQuery)),
+    );
+  }, [urlQuery]);
+
+  const update = useCallback((next: CatalogFilters) => {
+    setFilters(next);
+    const query = filtersToQuery(next);
+    if (query === window.location.search) return;
+    pendingWrites.current.push(query);
+    window.history.replaceState(null, "", `${window.location.pathname}${query}`);
+  }, []);
+
+  return [filters, update];
+}
+
+/** Search and filters over the template library. */
+function CatalogView({ templates, filters, onChange }: Props & {
+  filters: CatalogFilters;
+  onChange: (next: CatalogFilters) => void;
+}) {
   const results = filterTemplates(templates, filters);
   const groups = groupByArea(results);
   const filtered = filtersToQuery(filters) !== "";
 
-  useEffect(() => {
-    const url = `${window.location.pathname}${filtersToQuery(filters)}`;
-    if (url !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(null, "", url);
-  }, [filters]);
-
-  const set = (key: keyof CatalogFilters) => (value: string) => setFilters((f) => ({ ...f, [key]: value }));
+  const set = (key: keyof CatalogFilters) => (value: string) => onChange({ ...filters, [key]: value });
 
   return (
     <div className="catalog">
@@ -61,7 +102,7 @@ export function TemplateCatalog({ templates, initial = NO_FILTERS }: Props & { i
         <Select label="State" value={filters.state} onChange={set("state")} all="Any state"
           options={GOVERNING_LAW_STATES.map((s) => ({ value: s.code, label: s.name }))} />
         {filtered && (
-          <button type="button" className="clear" onClick={() => setFilters(NO_FILTERS)}>
+          <button type="button" className="clear" onClick={() => onChange(NO_FILTERS)}>
             Clear filters
           </button>
         )}
@@ -77,7 +118,7 @@ export function TemplateCatalog({ templates, initial = NO_FILTERS }: Props & { i
       {groups.length === 0 && (
         <p className="empty">
           No templates match. Try fewer words, or{" "}
-          <button type="button" className="link-button" onClick={() => setFilters(NO_FILTERS)}>
+          <button type="button" className="link-button" onClick={() => onChange(NO_FILTERS)}>
             clear the filters
           </button>
           .

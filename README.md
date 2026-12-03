@@ -49,7 +49,6 @@ nearly-binding/
 ├── scripts/       # Helper scripts (formatting, validation, PDF/DOCX export, data import)
 ├── drafts/        # Local working documents with real details (gitignored)
 ├── CLAUDE.md      # Project guide for Claude Code
-├── TASKS.md       # Task list
 ├── LICENSE
 └── README.md
 ```
@@ -65,7 +64,9 @@ Contributions are welcome.
 1. Open an issue describing the change you'd like to make.
 2. Create a branch from `main` (e.g. `feature/short-description` or `docs/short-description`).
 3. Commit your changes with clear messages.
-4. Open a pull request against `main` and reference the related issue.
+4. Open a pull request against `main` and reference the related issue (e.g. `Closes #7`), so merging closes it.
+
+Planned work is tracked in [GitHub Issues](https://github.com/fitlaunch/nearly-binding/issues).
 
 ## Legal disclaimer
 

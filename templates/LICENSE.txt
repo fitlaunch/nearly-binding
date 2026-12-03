@@ -38,11 +38,12 @@ agreement text itself was not changed.
 Common Paper does not endorse Nearly Binding or these modified versions.
 
 ------------------------------------------------------------------------
-2. BONTERMS AGREEMENTS (CC BY 4.0)
+2. BONTERMS AGREEMENTS (CC BY 4.0 AND CC BY-ND 4.0)
 ------------------------------------------------------------------------
 
-Files: bonterms-*.md in confidentiality/, technology-and-software/,
-data-privacy/, and professional-services/
+Editable Bonterms agreements (CC BY 4.0): the bonterms-*.md files in
+confidentiality/, technology-and-software/, data-privacy/, and
+professional-services/, except the three non-editable files listed below.
 
 These documents are licensed under the Creative Commons Attribution 4.0
 International License (CC BY 4.0):
@@ -65,12 +66,22 @@ Legal Advice" footer and a source and license notice to each document,
 renamed the files, and grouped them into folders by area of law. The
 agreement text itself was not changed.
 
-Bonterms agreements released under CC BY-ND (no derivatives), such as the
-Standard End User Agreement, Online Cloud Terms, and marketplace
-agreements, are not included, because that license does not allow the
-changes this library makes.
+Non-editable Bonterms agreements (CC BY-ND 4.0):
 
-Bonterms does not endorse Nearly Binding or these modified versions.
+  technology-and-software/bonterms-standard-end-user-agreement.md
+  technology-and-software/bonterms-online-cloud-terms.md
+  business-partnerships/bonterms-standard-reseller-agreement.md
+
+These three are licensed under CC BY-ND 4.0 (no derivatives):
+https://creativecommons.org/licenses/by-nd/4.0/
+They are stored exactly as published, byte for byte, with no footer or
+other text added, and are marked "editable": false in catalog.json. The
+app must show them read-only and display the attorney-review disclaimer
+outside the document. Bonterms' Standard Agreement for Marketplace
+Transactions is not included separately: it is the former name of the
+Standard End User Agreement, with the same text.
+
+Bonterms does not endorse Nearly Binding or the modified versions above.
 
 ------------------------------------------------------------------------
 3. STATUTORY FORMS (PUBLIC LAW)

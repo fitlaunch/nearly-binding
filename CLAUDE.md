@@ -35,6 +35,7 @@ Add `backend/` and `frontend/` (and update this list) when application code land
 
 ## Coding & Drafting Conventions
 - **Disclaimers:** Include a standard "Draft for Attorney Review — Not Legal Advice" footer on all generated document templates.
+- **Non-editable templates:** Documents whose license forbids changes (e.g., CC BY-ND) are stored byte for byte as published, with no footer added, marked `"editable": false` in `catalog.json`, and listed in `.gitattributes`. The app shows them read-only and displays the disclaimer outside the document. Never edit these files.
 - **Placeholders (templates we write):** Use consistent `[BRACKETED_UPPERCASE]` formatting for missing facts or fields to be verified with counsel.
 - **Placeholders (imported templates):** Keep source files exactly as published; do not convert their fill-in fields. The app converts each source's style into form fields when a user fills in a template:
   - Common Paper: `<span class="coverpage_link|keyterms_link|orderform_link|businessterms_link">Field</span>` references, plus bracketed defaults on cover pages (e.g., `[1 year(s)]`)

@@ -1,0 +1,5 @@
+# Non-editable templates (CC BY-ND): keep them byte-for-byte as published,
+# including original line endings. Add any new editable: false template here.
+templates/technology-and-software/bonterms-standard-end-user-agreement.md -text
+templates/technology-and-software/bonterms-online-cloud-terms.md -text
+templates/business-partnerships/bonterms-standard-reseller-agreement.md -text

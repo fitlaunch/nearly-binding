@@ -1,0 +1,51 @@
+# Project: nearly-binding
+
+## Overview
+- **What it is:** A web application for Nearly Binding, with three core offerings:
+  1. **Document templates** — basic starting-point legal documents that users can find, fill in, modify, and export.
+  2. **Pre-legal research** — plain-language background on legal topics so users can prepare before talking to a lawyer.
+  3. **Attorney directory** — search and sort attorneys. Baseline listings come from public state bar data; attorneys can pay to claim and enhance their profiles.
+- **Audience:** Individuals and businesses of all types (personal matters, LLCs, and other commercial entities).
+- **Jurisdiction:** Washington, Oregon, California, and Idaho.
+- **Not legal advice:** Nearly Binding is not a law firm. Nothing it produces is legal advice or creates an attorney-client relationship.
+
+## Tech Stack
+The stack is still being decided. **Keep this section current:** when a tool, framework, or service is adopted (or dropped), update this section in the same change.
+
+| Area | Current choice | Status |
+|------|----------------|--------|
+| Backend | Python + FastAPI | Planned |
+| Frontend | Next.js (TypeScript) | Planned |
+| Database | TBD | Open |
+| Auth (users & attorney accounts) | TBD | Open |
+| Payments (attorney profile upgrades) | TBD | Open |
+| Document export (DOCX/PDF) | TBD | Open |
+| Hosting / deployment | TBD | Open |
+
+- **Template source format:** Markdown.
+- **Deliverables:** Markdown templates, fillable checklists, a searchable template catalog, an attorney directory, and exported DOCX/PDF packets.
+
+## Directory Structure
+- `/templates` — Reusable blank document templates and intake forms
+- `/drafts` — Working documents populated with real details. **Always gitignored**; only `.gitkeep` is committed.
+- `/scripts` — Helper scripts (e.g., formatting, validation, PDF/DOCX export, data import)
+- `catalog.json` — Index of the templates in `/templates`
+
+Add `backend/` and `frontend/` (and update this list) when application code lands.
+
+## Coding & Drafting Conventions
+- **Disclaimers:** Include a standard "Draft for Attorney Review — Not Legal Advice" footer on all generated document templates.
+- **Placeholders:** Use consistent `[BRACKETED_UPPERCASE]` formatting for missing facts or fields to be verified with counsel.
+- **Tone & Clarity:** Plain English; flag ambiguous terms or missing statutory details with `TODO:` comments rather than guessing.
+- **Third-party content:** Keep the source license and attribution with any imported material, and note when it has been modified (e.g., CC BY 4.0 requires both).
+
+## Attorney Directory Guardrails
+- Before importing state bar data, check each bar's terms of use for reuse and automated access; record the source and date of each import.
+- Paid profile features must comply with each state's lawyer-advertising rules (WA, OR, CA, ID Rules of Professional Conduct 7.1–7.3). Paid placement must not be presented as a recommendation or referral. Flag open questions with `TODO:` for review.
+
+## Workflow & Task Rules
+- Read `TASKS.md` at the start of a session when asked to pick up work.
+- Work on **one task at a time**, and only on tasks I request.
+- When a task is complete: mark its checkbox `[x]`, move it to the **Done** section, and leave a blank task of the same format in its place for me to fill in.
+- Make changes on a branch (`feature/...`, `docs/...`, `fix/...`) and open a pull request against `main`.
+- Do not commit sensitive personal data; confirm `.gitignore` covers `/drafts` and local data files before staging.

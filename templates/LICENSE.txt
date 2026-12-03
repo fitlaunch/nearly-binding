@@ -1,0 +1,34 @@
+LICENSE FOR THE CONTENTS OF THIS DIRECTORY
+
+Everything in the templates/ directory is licensed under the Creative
+Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+This license applies to the templates directory only. The rest of the
+nearly-binding project is under the MIT License in the project root.
+
+ATTRIBUTION
+
+These documents are adapted from the standard agreements published by
+Common Paper (https://commonpaper.com), sourced from their public
+GitHub repositories (https://github.com/CommonPaper):
+
+  Mutual-NDA, CSA, Software-License-Agreement, SLA, Pilot-Agreement,
+  AI-Addendum, PSA, DPA, BAA, Partnership-Agreement,
+  Design-Partner-Agreement
+
+The source repository, file, version, and commit for each document are
+listed in catalog.json in the project root.
+
+CHANGES MADE
+
+Nearly Binding modified each document by adding a "Draft for Attorney
+Review - Not Legal Advice" footer and a source and license notice. File
+names were changed and files were grouped into folders by area of law.
+The agreement text itself was not changed.
+
+NO ENDORSEMENT, NO LEGAL ADVICE
+
+Common Paper does not endorse Nearly Binding or these modified versions.
+These templates are general information, not legal advice. Have a
+licensed attorney review any document before relying on it.

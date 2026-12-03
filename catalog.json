@@ -1,0 +1,127 @@
+{
+  "source": "Common Paper (https://github.com/CommonPaper)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "templates": [
+    {
+      "name": "Mutual Non-Disclosure Agreement — Cover Page",
+      "description": "Cover page for the Mutual NDA: names the parties, purpose, effective date, confidentiality term, governing law, and signatures.",
+      "filename": "templates/confidentiality/mutual-nda-cover-page.md",
+      "area": "confidentiality",
+      "version": "1.0",
+      "source_repo": "https://github.com/CommonPaper/Mutual-NDA",
+      "source_file": "Mutual-NDA-coverpage.md",
+      "source_commit": "2a3068b6c0ab6015c440f541d5b215bc3ac2f4cb"
+    },
+    {
+      "name": "Mutual Non-Disclosure Agreement — Standard Terms",
+      "description": "Standard terms for a two-way NDA that protects confidential information both parties share while exploring a business relationship.",
+      "filename": "templates/confidentiality/mutual-nda-standard-terms.md",
+      "area": "confidentiality",
+      "version": "1.0",
+      "source_repo": "https://github.com/CommonPaper/Mutual-NDA",
+      "source_file": "Mutual-NDA.md",
+      "source_commit": "2a3068b6c0ab6015c440f541d5b215bc3ac2f4cb"
+    },
+    {
+      "name": "Cloud Service Agreement",
+      "description": "Standard terms for selling or buying access to a cloud (SaaS) product: usage rights, fees, data, warranties, liability, and termination.",
+      "filename": "templates/technology-and-software/cloud-service-agreement.md",
+      "area": "technology-and-software",
+      "version": "3.0",
+      "source_repo": "https://github.com/CommonPaper/CSA",
+      "source_file": "CSA.md",
+      "source_commit": "3efceb01e3c8bfb7b302a5f34975aa2b084026a3"
+    },
+    {
+      "name": "Software License Agreement",
+      "description": "Standard terms for licensing software that the customer installs and runs itself (on-premises or self-hosted).",
+      "filename": "templates/technology-and-software/software-license-agreement.md",
+      "area": "technology-and-software",
+      "version": "1.1",
+      "source_repo": "https://github.com/CommonPaper/Software-License-Agreement",
+      "source_file": "Software-License-Agreement.md",
+      "source_commit": "8ea7de38148a8a0c235b7aaf31487028c2e519ca"
+    },
+    {
+      "name": "Service Level Agreement",
+      "description": "Uptime and support response-time commitments for a cloud service, with service credits when targets are missed.",
+      "filename": "templates/technology-and-software/service-level-agreement.md",
+      "area": "technology-and-software",
+      "version": "2.0",
+      "source_repo": "https://github.com/CommonPaper/SLA",
+      "source_file": "sla.md",
+      "source_commit": "5b0e6336f058a66c4976d70ecabf1f5fb9ef3af4"
+    },
+    {
+      "name": "Pilot Agreement",
+      "description": "Short-term trial or evaluation agreement that lets a prospective customer test a product before committing to a full contract.",
+      "filename": "templates/technology-and-software/pilot-agreement.md",
+      "area": "technology-and-software",
+      "version": "1.1",
+      "source_repo": "https://github.com/CommonPaper/Pilot-Agreement",
+      "source_file": "Pilot-Agreement.md",
+      "source_commit": "5e7cdd4678cd9d6b3178872cce4a01d632f41f14"
+    },
+    {
+      "name": "AI Addendum",
+      "description": "Addendum covering AI features in a product: use of customer inputs and outputs, model training restrictions, and related responsibilities.",
+      "filename": "templates/technology-and-software/ai-addendum.md",
+      "area": "technology-and-software",
+      "version": "1.0",
+      "source_repo": "https://github.com/CommonPaper/AI-Addendum",
+      "source_file": "AI-Addendum.md",
+      "source_commit": "6d9b044df73a2477c177e5989fca7f8d27df9387"
+    },
+    {
+      "name": "Professional Services Agreement",
+      "description": "Standard terms for services delivered under statements of work (SOWs): deliverables, fees, IP ownership, warranties, and liability.",
+      "filename": "templates/professional-services/professional-services-agreement.md",
+      "area": "professional-services",
+      "version": "1.0",
+      "source_repo": "https://github.com/CommonPaper/PSA",
+      "source_file": "psa.md",
+      "source_commit": "3fb650a72d229f6d6e6d64abebae5e83c6699535"
+    },
+    {
+      "name": "Data Processing Agreement",
+      "description": "Terms for a provider that processes personal data for a customer, covering GDPR and UK GDPR obligations, subprocessors, security, and cross-border data transfers (SCCs).",
+      "filename": "templates/data-privacy/data-processing-agreement.md",
+      "area": "data-privacy",
+      "version": "1.0",
+      "source_repo": "https://github.com/CommonPaper/DPA",
+      "source_file": "DPA.md",
+      "source_commit": "9f1c40d3fb0bb900397a919d058a9c0870f6b0f0"
+    },
+    {
+      "name": "Business Associate Agreement",
+      "description": "HIPAA agreement for a provider that handles protected health information (PHI) on behalf of a covered entity.",
+      "filename": "templates/data-privacy/business-associate-agreement.md",
+      "area": "data-privacy",
+      "version": "1.0",
+      "source_repo": "https://github.com/CommonPaper/BAA",
+      "source_file": "BAA.md",
+      "source_commit": "5f1fd992df1d0c78bf69997e1881e4107fa75695"
+    },
+    {
+      "name": "Partnership Agreement",
+      "description": "Terms for a commercial partnership between two companies (such as joint marketing) where each party performs agreed obligations; it does not form a legal partnership entity.",
+      "filename": "templates/business-partnerships/partnership-agreement.md",
+      "area": "business-partnerships",
+      "version": "1.0",
+      "source_repo": "https://github.com/CommonPaper/Partnership-Agreement",
+      "source_file": "Partnership-Agreement.md",
+      "source_commit": "6edeb5a285206893cfd0ac482267db44d90f317c"
+    },
+    {
+      "name": "Design Partner Agreement",
+      "description": "Agreement giving an early customer access to a product in development in exchange for feedback.",
+      "filename": "templates/business-partnerships/design-partner-agreement.md",
+      "area": "business-partnerships",
+      "version": "1.0",
+      "source_repo": "https://github.com/CommonPaper/Design-Partner-Agreement",
+      "source_file": "design-partner-agreement.md",
+      "source_commit": "ab676a7a4b68ae84f1cfdba9f49a514d3aaa6694"
+    }
+  ]
+}

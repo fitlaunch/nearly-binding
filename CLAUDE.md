@@ -6,7 +6,7 @@
   2. **Pre-legal research** — plain-language background on legal topics so users can prepare before talking to a lawyer.
   3. **Attorney directory** — search and sort attorneys. Baseline listings come from public state bar data; attorneys can pay to claim and enhance their profiles.
 - **Audience:** Individuals and businesses of all types (personal matters, LLCs, and other commercial entities).
-- **Jurisdiction:** Washington, Oregon, California, and Idaho.
+- **Jurisdiction:** Washington, Oregon, California, and Idaho for now. The plan is to expand to all 50 US states, so keep state lists in one place (e.g. `frontend/src/config/states.ts`) rather than hard-coding them.
 - **Not legal advice:** Nearly Binding is not a law firm. Nothing it produces is legal advice or creates an attorney-client relationship.
 
 ## Tech Stack
@@ -15,11 +15,12 @@ The stack is still being decided. **Keep this section current:** when a tool, fr
 | Area | Current choice | Status |
 |------|----------------|--------|
 | Backend | Python + FastAPI | Planned |
-| Frontend | Next.js (TypeScript) | Planned |
+| Frontend | Next.js 16 (TypeScript, App Router) in `frontend/`; Vitest for tests | Adopted |
 | Database | TBD | Open |
 | Auth (users & attorney accounts) | TBD | Open |
 | Payments (attorney profile upgrades) | TBD | Open |
-| Document export (DOCX/PDF) | TBD | Open |
+| Document export (PDF) | pdfmake, in the browser (no server round trip; text stays selectable) | Adopted |
+| Document export (DOCX) | TBD | Open |
 | Hosting / deployment | TBD | Open |
 
 - **Template source format:** Markdown.
@@ -30,8 +31,9 @@ The stack is still being decided. **Keep this section current:** when a tool, fr
 - `/drafts` — Working documents populated with real details. **Always gitignored**; only `.gitkeep` is committed.
 - `/scripts` — Helper scripts (e.g., formatting, validation, PDF/DOCX export, data import)
 - `catalog.json` — Index of the templates in `/templates`
+- `/frontend` — Next.js web app (see `frontend/README.md`). Reads templates from `/templates` at build time and never changes them.
 
-Add `backend/` and `frontend/` (and update this list) when application code lands.
+Add `backend/` (and update this list) when backend code lands.
 
 ## Coding & Drafting Conventions
 - **Disclaimers:** Include a standard "Draft for Attorney Review — Not Legal Advice" footer on all generated document templates.

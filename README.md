@@ -17,33 +17,38 @@ Planned for the initial release:
 - **Document templates**: fill-in-the-blank templates for common, basic legal documents
 - **Pre-legal research**: plain-language background on legal topics to help you prepare questions for a lawyer
 
-Feature details will be filled in as development progresses.
+Available now (prototype):
+
+- **Mutual NDA creator**: fill in a form, see the completed Common Paper Mutual NDA, edit its wording, then print it or download a PDF. Everything stays in your browser; nothing you type is sent to a server or saved.
 
 ## Getting started
 
-Setup instructions will be added once the first code lands.
-
 ### Prerequisites
 
-_To be documented._
+- [Node.js](https://nodejs.org) 20.9 or later (includes npm)
 
-### Installation
+### Run the prototype locally
 
 ```bash
 git clone https://github.com/fitlaunch/nearly-binding.git
-cd nearly-binding
+cd nearly-binding/frontend
+npm install
+npm run dev
 ```
 
-Further install and run steps coming soon.
+Open <http://localhost:3000/mutual-nda>. Run the tests with `npm test`. See [frontend/README.md](frontend/README.md) for details.
 
 ## Usage
 
-Usage examples and screenshots will be added once the core features are available.
+1. Fill in the form on the Mutual NDA page. The agreement updates as you type.
+2. Turn on **Edit text** to change the wording of your copy.
+3. Click **Print** or **Download PDF**. Signature and date lines stay blank for signing.
 
 ## Project structure
 
 ```
 nearly-binding/
+├── frontend/      # Next.js web app (Mutual NDA creator); see frontend/README.md
 ├── templates/     # Document templates by area of law (Common Paper, Bonterms, statutory forms, and openly licensed templates from many publishers; see templates/LICENSE.txt)
 ├── catalog.json   # Index of every template: name, description, file, source
 ├── research/      # Links to official forms, self-help guides, and legal research sources (links.json)
@@ -55,9 +60,6 @@ nearly-binding/
 ```
 
 `drafts/` is for local use only: everything in it except `.gitkeep` is ignored by git, so personal details never reach GitHub.
-
-This section will be updated as code is added.
-
 ## Contributing
 
 Contributions are welcome.

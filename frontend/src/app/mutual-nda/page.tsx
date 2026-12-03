@@ -17,7 +17,8 @@ export default function MutualNdaPage() {
     <main className="page">
       <header className="page-header no-print">
         <p className="crumbs">
-          <Link href="/">Nearly Binding</Link> / Document templates
+          <Link href="/templates">Document templates</Link> /{" "}
+          <Link href="/templates?area=confidentiality">Confidentiality &amp; NDAs</Link>
         </p>
         <h1>Create a Mutual NDA</h1>
         <p>

@@ -3,12 +3,11 @@
 Task rules are in `CLAUDE.md` under **Workflow & Task Rules**. In short: only act on tasks I request; when one is done, mark it `[x]`, move it to **Done**, and leave a blank task of the same format in its place.
 
 ## Top Task
-- [ ] **TASK-001: Project Scaffolding & Privacy Guardrails**
-  - **Goal:** Set up base folders (`/templates`, `/scripts`, `/drafts`) and ensure `.gitignore` blocks personal/sensitive draft files.
+- [ ] **TASK-XXX: [Top Task — title]**
+  - **Goal:** [Brief description of what Claude should build]
   - **Acceptance Criteria:**
-    - Folders exist with `.gitkeep` where needed.
-    - `.gitignore` excludes `/drafts/*` (keeping `/drafts/.gitkeep`) and `.env`.
-    - `README.md` updated to reflect the folder layout.
+    - [Specific requirement 1]
+    - [Specific requirement 2]
 
 ## On Deck Tasks
 - [ ] **TASK-002: Build a dataset of legal document templates from Common Paper**
@@ -40,5 +39,12 @@ Task rules are in `CLAUDE.md` under **Workflow & Task Rules**. In short: only ac
     - [Specific requirement 2]
 
 ## Done
+- [x] **TASK-001: Project Scaffolding & Privacy Guardrails**
+  - **Goal:** Set up base folders (`/templates`, `/scripts`, `/drafts`) and ensure `.gitignore` blocks personal/sensitive draft files.
+  - **Acceptance Criteria:**
+    - Folders exist with `.gitkeep` where needed.
+    - `.gitignore` excludes `/drafts/*` (keeping `/drafts/.gitkeep`) and `.env`.
+    - `README.md` updated to reflect the folder layout.
+
 - [x] **TASK-000: Initialize Repository & Claude Code Environment**
   - Created `nearly-binding` repo, `.gitignore`, `LICENSE`, `README.md`, shared `.claude/settings.json`, and connected MCP servers.

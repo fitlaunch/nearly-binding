@@ -44,9 +44,16 @@ Usage examples and screenshots will be added once the core features are availabl
 
 ```
 nearly-binding/
+├── templates/     # Reusable blank document templates and intake forms
+├── scripts/       # Helper scripts (formatting, validation, PDF/DOCX export, data import)
+├── drafts/        # Local working documents with real details (gitignored)
+├── CLAUDE.md      # Project guide for Claude Code
+├── TASKS.md       # Task list
 ├── LICENSE
 └── README.md
 ```
+
+`drafts/` is for local use only: everything in it except `.gitkeep` is ignored by git, so personal details never reach GitHub.
 
 This section will be updated as code is added.
 

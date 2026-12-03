@@ -21,6 +21,8 @@ The stack is still being decided. **Keep this section current:** when a tool, fr
 | Payments (attorney profile upgrades) | TBD | Open |
 | Document export (PDF) | pdfmake, in the browser (no server round trip; text stays selectable) | Adopted |
 | Document export (DOCX) | TBD | Open |
+| UI styling | Plain CSS with design-token variables in `frontend/src/app/globals.css`; Inter and Source Serif 4 via `next/font` | Adopted |
+| User document storage | Browser only (localStorage) behind a storage interface, until accounts and server storage land | Interim |
 | Hosting / deployment | TBD | Open |
 
 - **Template source format:** Markdown.
@@ -58,3 +60,58 @@ Add `backend/` (and update this list) when backend code lands.
 - Make changes on a branch named for the issue (`feature/7-short-name`, `docs/7-short-name`, `fix/7-short-name`) and open a pull request against `main` that includes `Closes #7`, so merging closes the issue.
 - When asked to create an issue, include a short goal, details, and a "Done when" checklist.
 - Do not commit sensitive personal data; confirm `.gitignore` covers `/drafts` and local data files before staging.
+
+## UI Design System & Responsive Layout Rules
+
+### 1. Color Palette (High-Trust Legal Aesthetic)
+Use CSS variables or Tailwind theme tokens strictly mapped to these hex values. Do not introduce ad-hoc colors.
+
+- **Backgrounds & Surfaces**
+  - App Canvas (Primary Background): `#F8FAFC` (Cool Alabaster — reduces eye strain during long document review)
+  - Card / Document Sheet Surface: `#FFFFFF` (Pure White with `1px solid #E2E8F0` border)
+  - Subtle Secondary Surface (Sidebars, Table Headers, Metadata): `#F1F5F9`
+- **Typography Colors**
+  - Primary Text (Headings & Legal Body): `#0F172A` (Deep Ink Slate — high contrast, softer than pure black)
+  - Secondary Text (Labels, Dates, Clause Notes): `#475569`
+  - Muted / Disabled Text & Placeholders: `#94A3B8`
+- **Brand & Interactive Accents**
+  - Primary Brand / Action Button: `#1E3A5F` (Legal Navy) | Hover: `#152A45`
+  - Interactive Link / Focus Ring: `#2563EB` (Crisp Cobalt)
+- **Document Status Badges (Semantic Only)**
+  - Executed / Signed / Complete: Text `#166534` on `#DCFCE7` background
+  - Draft / In Review / Pending: Text `#92400E` on `#FEF3C7` background
+  - Missing / Urgent / Redline Conflict: Text `#991B1B` on `#FEE2E2` background
+
+### 2. Typography & Readability
+- **UI Font:** `Inter` or `Plus Jakarta Sans` (clean sans-serif for navigation, tables, metadata, and buttons).
+- **Document / Clause Preview Font:** `Source Serif 4` or `Georgia` (optional serif mode for contract body text) at `16px` (`1rem`) minimum with `1.6` line-height.
+- **Measure Constraint:** Never let legal prose or clause text span wider than `72ch` (`max-w-3xl`) on desktop screens.
+
+### 3. Responsive Layout Architecture (Mobile-First)
+Build all layouts mobile-first using CSS Grid and Flexbox. Zero horizontal page overflow at any viewport width (`360px` to `2560px`).
+
+- **Breakpoints**
+  - `base` (`< 768px` — Mobile): Single-column stacked layout.
+  - `md` (`768px – 1023px` — Tablet): Collapsible drawer navigation + full-width main workspace.
+  - `lg` (`>= 1024px` — Desktop): Persistent multi-pane workspace.
+
+- **App Shell Structure**
+  - **Mobile (`< 768px`):** Sticky top header (`56px` height) with hamburger menu trigger + page title + primary CTA icon. Navigation lives in a slide-over drawer. Bottom action bar for primary document actions (Save, Export, Approve) with minimum `44x44px` touch targets.
+  - **Desktop (`>= 1024px`):**
+    - Left Sidebar (`240px` fixed width): Matter/Case switcher, Document folders, Status filters.
+    - Center Workspace (`flex-1`, `min-w-0`): Document list or active document editor/viewer.
+    - Right Inspector Panel (`320px` fixed width, collapsible): Clause notes, version history, dates, and counterparty metadata. On screens `< 1280px`, collapse this panel into a toggleable slide-over tab.
+
+- **Responsive Data & Document Components**
+  - **Document Lists / Ledgers:** Render as a structured multi-column table on `md:` and larger screens; automatically transform into stacked summary cards on mobile (`< 768px`) so users never have to scroll horizontally.
+  - **Forms & Metadata Inputs:** Single-column full-width inputs on mobile; 2-column grid (`grid-cols-2 gap-4`) on `md:` and up.
+  - **Modals / Previews:** Full-screen sheet on mobile; centered dialog (`max-w-2xl`) on desktop.
+
+### 4. Implementation Notes
+- **Tokens:** The app uses plain CSS, not Tailwind. The palette lives as CSS variables (`--nb-*`) at the top of `frontend/src/app/globals.css`; Tailwind class names above are shorthand for sizes only. Add a color there before using it anywhere.
+- **Neutral status:** "Not reviewed" / "Not started" uses Secondary Text `#475569` on Subtle Surface `#F1F5F9`.
+- **Contrast:** Muted `#94A3B8` is only 2.6:1 on white and fails WCAG AA for text. Use it only for disabled controls, borders, and decorative marks; use Secondary Text `#475569` for placeholders and small labels.
+- **Measure:** `72ch` is the rule (`max-w-3xl` is 768px, which is wider than 72ch of 16px serif text).
+- **Fonts:** Loaded with `next/font/google` (Inter, Source Serif 4), which self-hosts them at build time so browsers never contact Google.
+- **Action names:** Avoid labels such as "Approve" that could read as legal approval; prefer "Mark reviewed", "Export", "Print".
+- TODO: The desktop sidebar's matter/case switcher and document folders need user accounts and document storage (planned). Until then the sidebar holds filters and an outline, and nothing user-entered leaves the browser.

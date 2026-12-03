@@ -11,8 +11,9 @@ project root.
 1. COMMON PAPER AGREEMENTS (CC BY 4.0)
 ------------------------------------------------------------------------
 
-Folders: confidentiality/, technology-and-software/,
-professional-services/, data-privacy/, business-partnerships/
+Files: everything in confidentiality/, technology-and-software/,
+professional-services/, data-privacy/, and business-partnerships/
+except the bonterms-*.md files (see section 2)
 
 These documents are licensed under the Creative Commons Attribution 4.0
 International License (CC BY 4.0):

@@ -37,7 +37,42 @@ agreement text itself was not changed.
 Common Paper does not endorse Nearly Binding or these modified versions.
 
 ------------------------------------------------------------------------
-2. STATUTORY FORMS (PUBLIC LAW)
+2. BONTERMS AGREEMENTS (CC BY 4.0)
+------------------------------------------------------------------------
+
+Files: bonterms-*.md in confidentiality/, technology-and-software/,
+data-privacy/, and professional-services/
+
+These documents are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+They are adapted from the standard agreements published by Bonterms, Inc.
+(https://bonterms.com), sourced from their public GitHub repositories
+(https://github.com/Bonterms):
+
+  Mutual-NDA, Cloud-Terms, Service-Level-Agreement,
+  Data-Protection-Addendum, Business-Associate-Agreement,
+  Professional-Services-Agreement (Version 1.2)
+
+Each document keeps Bonterms' own copyright and license notice. The
+source repository, file, version, and commit for each are listed in
+catalog.json.
+
+Changes made: Nearly Binding added a "Draft for Attorney Review - Not
+Legal Advice" footer and a source and license notice to each document,
+renamed the files, and grouped them into folders by area of law. The
+agreement text itself was not changed.
+
+Bonterms agreements released under CC BY-ND (no derivatives), such as the
+Standard End User Agreement, Online Cloud Terms, and marketplace
+agreements, are not included, because that license does not allow the
+changes this library makes.
+
+Bonterms does not endorse Nearly Binding or these modified versions.
+
+------------------------------------------------------------------------
+3. STATUTORY FORMS (PUBLIC LAW)
 ------------------------------------------------------------------------
 
 Folder: estate-planning/

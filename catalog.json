@@ -8,13 +8,19 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
+      "name": "Bonterms",
+      "url": "https://github.com/Bonterms",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
       "name": "State statutes (official legislature websites)",
       "license": "Public law (not subject to copyright)"
     }
   ],
   "templates": [
     {
-      "name": "Mutual Non-Disclosure Agreement — Cover Page",
+      "name": "Common Paper Mutual Non-Disclosure Agreement — Cover Page",
       "description": "Cover page for the Mutual NDA: names the parties, purpose, effective date, confidentiality term, governing law, and signatures.",
       "filename": "templates/confidentiality/mutual-nda-cover-page.md",
       "area": "confidentiality",
@@ -27,7 +33,7 @@
       "source_commit": "2a3068b6c0ab6015c440f541d5b215bc3ac2f4cb"
     },
     {
-      "name": "Mutual Non-Disclosure Agreement — Standard Terms",
+      "name": "Common Paper Mutual Non-Disclosure Agreement — Standard Terms",
       "description": "Standard terms for a two-way NDA that protects confidential information both parties share while exploring a business relationship.",
       "filename": "templates/confidentiality/mutual-nda-standard-terms.md",
       "area": "confidentiality",
@@ -40,7 +46,7 @@
       "source_commit": "2a3068b6c0ab6015c440f541d5b215bc3ac2f4cb"
     },
     {
-      "name": "Cloud Service Agreement",
+      "name": "Common Paper Cloud Service Agreement",
       "description": "Standard terms for selling or buying access to a cloud (SaaS) product: usage rights, fees, data, warranties, liability, and termination.",
       "filename": "templates/technology-and-software/cloud-service-agreement.md",
       "area": "technology-and-software",
@@ -53,7 +59,7 @@
       "source_commit": "3efceb01e3c8bfb7b302a5f34975aa2b084026a3"
     },
     {
-      "name": "Software License Agreement",
+      "name": "Common Paper Software License Agreement",
       "description": "Standard terms for licensing software that the customer installs and runs itself (on-premises or self-hosted).",
       "filename": "templates/technology-and-software/software-license-agreement.md",
       "area": "technology-and-software",
@@ -66,7 +72,7 @@
       "source_commit": "8ea7de38148a8a0c235b7aaf31487028c2e519ca"
     },
     {
-      "name": "Service Level Agreement",
+      "name": "Common Paper Service Level Agreement",
       "description": "Uptime and support response-time commitments for a cloud service, with service credits when targets are missed.",
       "filename": "templates/technology-and-software/service-level-agreement.md",
       "area": "technology-and-software",
@@ -79,7 +85,7 @@
       "source_commit": "5b0e6336f058a66c4976d70ecabf1f5fb9ef3af4"
     },
     {
-      "name": "Pilot Agreement",
+      "name": "Common Paper Pilot Agreement",
       "description": "Short-term trial or evaluation agreement that lets a prospective customer test a product before committing to a full contract.",
       "filename": "templates/technology-and-software/pilot-agreement.md",
       "area": "technology-and-software",
@@ -92,7 +98,7 @@
       "source_commit": "5e7cdd4678cd9d6b3178872cce4a01d632f41f14"
     },
     {
-      "name": "AI Addendum",
+      "name": "Common Paper AI Addendum",
       "description": "Addendum covering AI features in a product: use of customer inputs and outputs, model training restrictions, and related responsibilities.",
       "filename": "templates/technology-and-software/ai-addendum.md",
       "area": "technology-and-software",
@@ -105,7 +111,7 @@
       "source_commit": "6d9b044df73a2477c177e5989fca7f8d27df9387"
     },
     {
-      "name": "Professional Services Agreement",
+      "name": "Common Paper Professional Services Agreement",
       "description": "Standard terms for services delivered under statements of work (SOWs): deliverables, fees, IP ownership, warranties, and liability.",
       "filename": "templates/professional-services/professional-services-agreement.md",
       "area": "professional-services",
@@ -118,7 +124,7 @@
       "source_commit": "3fb650a72d229f6d6e6d64abebae5e83c6699535"
     },
     {
-      "name": "Data Processing Agreement",
+      "name": "Common Paper Data Processing Agreement",
       "description": "Terms for a provider that processes personal data for a customer, covering GDPR and UK GDPR obligations, subprocessors, security, and cross-border data transfers (SCCs).",
       "filename": "templates/data-privacy/data-processing-agreement.md",
       "area": "data-privacy",
@@ -131,7 +137,7 @@
       "source_commit": "9f1c40d3fb0bb900397a919d058a9c0870f6b0f0"
     },
     {
-      "name": "Business Associate Agreement",
+      "name": "Common Paper Business Associate Agreement",
       "description": "HIPAA agreement for a provider that handles protected health information (PHI) on behalf of a covered entity.",
       "filename": "templates/data-privacy/business-associate-agreement.md",
       "area": "data-privacy",
@@ -144,7 +150,7 @@
       "source_commit": "5f1fd992df1d0c78bf69997e1881e4107fa75695"
     },
     {
-      "name": "Partnership Agreement",
+      "name": "Common Paper Partnership Agreement",
       "description": "Terms for a commercial partnership between two companies (such as joint marketing) where each party performs agreed obligations; it does not form a legal partnership entity.",
       "filename": "templates/business-partnerships/partnership-agreement.md",
       "area": "business-partnerships",
@@ -157,7 +163,7 @@
       "source_commit": "6edeb5a285206893cfd0ac482267db44d90f317c"
     },
     {
-      "name": "Design Partner Agreement",
+      "name": "Common Paper Design Partner Agreement",
       "description": "Agreement giving an early customer access to a product in development in exchange for feedback.",
       "filename": "templates/business-partnerships/design-partner-agreement.md",
       "area": "business-partnerships",
@@ -168,6 +174,84 @@
       "source_repo": "https://github.com/CommonPaper/Design-Partner-Agreement",
       "source_file": "design-partner-agreement.md",
       "source_commit": "ab676a7a4b68ae84f1cfdba9f49a514d3aaa6694"
+    },
+    {
+      "name": "Bonterms Mutual NDA",
+      "description": "Bonterms' standard terms for a two-way NDA, used with a separately signed cover page. An alternative to the Common Paper Mutual NDA; compare the two for term, return-or-destruction, and governing-law provisions.",
+      "filename": "templates/confidentiality/bonterms-mutual-nda.md",
+      "area": "confidentiality",
+      "state": null,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "version": "1.0",
+      "source_repo": "https://github.com/Bonterms/Mutual-NDA",
+      "source_file": "Mutual-NDA.md",
+      "source_commit": "1b6e3a67176d47bbb89633bd4ec2be2c32d6cacf"
+    },
+    {
+      "name": "Bonterms Cloud Terms",
+      "description": "Bonterms' enterprise SaaS subscription terms, balanced between customer and provider: users, data, warranties, fees, suspension, IP, liability caps, indemnities, and confidentiality. An alternative to the Common Paper Cloud Service Agreement.",
+      "filename": "templates/technology-and-software/bonterms-cloud-terms.md",
+      "area": "technology-and-software",
+      "state": null,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "version": "1.0",
+      "source_repo": "https://github.com/Bonterms/Cloud-Terms",
+      "source_file": "Cloud-Terms.md",
+      "source_commit": "df13f512c3bd923cc09cc2dae918812f876ea6e9"
+    },
+    {
+      "name": "Bonterms Service Level Agreement",
+      "description": "Availability commitments and tiered service credits, used as an attachment to the Bonterms Cloud Terms, with a key-terms chart the parties can adjust.",
+      "filename": "templates/technology-and-software/bonterms-service-level-agreement.md",
+      "area": "technology-and-software",
+      "state": null,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "version": "1.0",
+      "source_repo": "https://github.com/Bonterms/Service-Level-Agreement",
+      "source_file": "Service-Level-Agreement.md",
+      "source_commit": "4e50803a6cab008b576736d2ecb1723e9d476077"
+    },
+    {
+      "name": "Bonterms Data Protection Addendum",
+      "description": "Data protection terms attached to a cloud agreement: processing, subprocessors, security, data subject requests, audits, and cross-border transfer and region-specific terms (GDPR, UK GDPR, Swiss law, and CCPA). An alternative to the Common Paper DPA.",
+      "filename": "templates/data-privacy/bonterms-data-protection-addendum.md",
+      "area": "data-privacy",
+      "state": null,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "version": "1.0",
+      "source_repo": "https://github.com/Bonterms/Data-Protection-Addendum",
+      "source_file": "Data-Protection-Addendum.md",
+      "source_commit": "68edf622cc850488492d74df62764ee943ef444a"
+    },
+    {
+      "name": "Bonterms Business Associate Agreement",
+      "description": "HIPAA business associate terms for a provider that handles protected health information for a customer. An alternative to the Common Paper BAA.",
+      "filename": "templates/data-privacy/bonterms-business-associate-agreement.md",
+      "area": "data-privacy",
+      "state": null,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "version": "1.0",
+      "source_repo": "https://github.com/Bonterms/Business-Associate-Agreement",
+      "source_file": "BAA.md",
+      "source_commit": "f4a14e40216c2e5752a2061af9ab53ae5e48ae8f"
+    },
+    {
+      "name": "Bonterms Professional Services Agreement",
+      "description": "Bonterms' terms for services under statements of work, including a choice between licensed and assigned deliverables, warranties, liability, and indemnities. An alternative to the Common Paper Professional Services Agreement.",
+      "filename": "templates/professional-services/bonterms-professional-services-agreement.md",
+      "area": "professional-services",
+      "state": null,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "version": "1.2",
+      "source_repo": "https://github.com/Bonterms/Professional-Services-Agreement",
+      "source_file": "Professional-Services-Agreement V1.2.md",
+      "source_commit": "a31fc2a697900e32a0105a6eb469cb4def067e31"
     },
     {
       "name": "Idaho Statutory Form Power of Attorney",

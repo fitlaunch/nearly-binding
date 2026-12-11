@@ -1,5 +1,18 @@
 # Project: nearly-binding
 
+## Important
+- Be simple in approach
+- Work incrementally.  Small simple steps.  Check and validate before moving on.
+- Use LATEST apis as of NOW
+- Do not over engineer. Add encryption or secrets-management tooling only when the data actually needs it.
+- Use 'uv' as Python package manager.  Always 'uv run xxx'.  Always 'uv add xxx', never 'pip install xxx'.
+- Favor short modules, short methods and functions.
+- When troubleshooting problems, ALWAYS identify root cause BEFORE fixing.
+- Be methodical: try one thing, check the result, then move on. This is about pace, not about running tests one by one; run the relevant test file or suite normally.
+- Don't jump to conclusions.
+- No emoji
+- Keep README concise
+
 ## Overview
 - **What it is:** A web application for Nearly Binding, with three core offerings:
   1. **Document templates** — basic starting-point legal documents that users can find, fill in, modify, and export.
@@ -8,23 +21,26 @@
 - **Audience:** Individuals and businesses of all types (personal matters, LLCs, and other commercial entities).
 - **Jurisdiction:** Washington, Oregon, California, and Idaho for now. The plan is to expand to all 50 US states, so keep state lists in one place (e.g. `frontend/src/config/states.ts`) rather than hard-coding them.
 - **Not legal advice:** Nearly Binding is not a law firm. Nothing it produces is legal advice or creates an attorney-client relationship.
+- **Document catalog:** `catalog.json` in the project root lists the available documents. Read it when a task involves templates.
 
 ## Tech Stack
 The stack is still being decided. **Keep this section current:** when a tool, framework, or service is adopted (or dropped), update this section in the same change.
 
 | Area | Current choice | Status |
 |------|----------------|--------|
-| Backend | Python + FastAPI | Planned |
+| Backend | Python + FastAPI in `backend/`; uv for packages; secrets in `backend/.env` (gitignored) | Decided |
+| AI models | LiteLLM in the backend, calling models through OpenRouter, pinned to Cerebras (no fallback providers). Structured output (strict JSON schema), checked with Pydantic before use | Decided |
 | Frontend | Next.js 16 (TypeScript, App Router) in `frontend/`; Vitest for tests | Adopted |
-| Database | TBD | Open |
-| Auth (users & attorney accounts) | TBD | Open |
+| Database | SQLite, created from scratch each time the Docker container starts (no data survives a restart) | Decided |
+| Auth (users & attorney accounts) | User sign-up and sign-in in the backend; method TBD. Attorney accounts later | Decided (users) |
 | Payments (attorney profile upgrades) | TBD | Open |
 | Document export (PDF) | pdfmake, in the browser (no server round trip; text stays selectable) | Adopted |
 | Document export (DOCX) | TBD | Open |
 | UI styling | Plain CSS with design-token variables in `frontend/src/app/globals.css`; Inter and Source Serif 4 via `next/font` | Adopted |
 | User document storage | Browser only (localStorage) behind a storage interface, until accounts and server storage land | Interim |
-| Hosting / deployment | TBD | Open |
+| Hosting / deployment | Docker containers; hosting provider TBD | Decided (Docker) |
 
+- TODO: The database is rebuilt on every container start, so user accounts are lost on restart. Choose persistent storage before real users sign up.
 - **Template source format:** Markdown.
 - **Deliverables:** Markdown templates, fillable checklists, a searchable template catalog, an attorney directory, and exported DOCX/PDF packets.
 

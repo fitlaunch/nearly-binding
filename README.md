@@ -26,6 +26,7 @@ Available now (prototype):
 ### Prerequisites
 
 - [Node.js](https://nodejs.org) 20.9 or later (includes npm)
+- For the backend: [Docker](https://www.docker.com) and [uv](https://docs.astral.sh/uv/). On Windows with Smart App Control, install Python 3.15 from [python.org](https://www.python.org) so uv uses a signed build.
 
 ### Run the prototype locally
 
@@ -38,6 +39,16 @@ npm run dev
 
 Open <http://localhost:3000/mutual-nda>. Run the tests with `npm test`. See [frontend/README.md](frontend/README.md) for details.
 
+### Run the backend
+
+```bash
+docker compose up --build
+```
+
+The API runs at <http://localhost:8000>; <http://localhost:8000/health> confirms it and its database are up. The SQLite database is created from scratch every time the container starts, so no data survives a restart. Put secrets in `backend/.env` (gitignored); it is optional for now.
+
+To run the backend tests: `cd backend && uv run pytest`.
+
 ## Usage
 
 1. Fill in the form on the Mutual NDA page. The agreement updates as you type.
@@ -49,6 +60,8 @@ Open <http://localhost:3000/mutual-nda>. Run the tests with `npm test`. See [fro
 ```
 nearly-binding/
 ├── frontend/      # Next.js web app (Mutual NDA creator); see frontend/README.md
+├── backend/       # FastAPI API with a SQLite database (uv project, Dockerfile)
+├── compose.yaml   # Starts the backend in Docker
 ├── templates/     # Document templates by area of law (Common Paper, Bonterms, statutory forms, and openly licensed templates from many publishers; see templates/LICENSE.txt)
 ├── catalog.json   # Index of every template: name, description, file, source
 ├── research/      # Links to official forms, self-help guides, and legal research sources (links.json)

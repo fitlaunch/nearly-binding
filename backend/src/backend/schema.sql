@@ -1,0 +1,2 @@
+-- Database schema, applied to a fresh SQLite file at every startup.
+-- Add CREATE TABLE statements here as features need them (e.g. users in #43).

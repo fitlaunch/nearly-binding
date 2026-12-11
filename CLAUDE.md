@@ -28,17 +28,17 @@ The stack is still being decided. **Keep this section current:** when a tool, fr
 
 | Area | Current choice | Status |
 |------|----------------|--------|
-| Backend | Python + FastAPI in `backend/`; uv for packages; secrets in `backend/.env` (gitignored) | Decided |
+| Backend | Python 3.15 + FastAPI in `backend/`; uv for packages; pytest for tests; secrets in `backend/.env` (gitignored) | Adopted |
 | AI models | LiteLLM in the backend, calling models through OpenRouter, pinned to Cerebras (no fallback providers). Structured output (strict JSON schema), checked with Pydantic before use | Decided |
 | Frontend | Next.js 16 (TypeScript, App Router) in `frontend/`; Vitest for tests | Adopted |
-| Database | SQLite, created from scratch each time the Docker container starts (no data survives a restart) | Decided |
+| Database | SQLite via Python's built-in `sqlite3`, created from scratch each time the Docker container starts (no data survives a restart) | Adopted |
 | Auth (users & attorney accounts) | User sign-up and sign-in in the backend; method TBD. Attorney accounts later | Decided (users) |
 | Payments (attorney profile upgrades) | TBD | Open |
 | Document export (PDF) | pdfmake, in the browser (no server round trip; text stays selectable) | Adopted |
 | Document export (DOCX) | TBD | Open |
 | UI styling | Plain CSS with design-token variables in `frontend/src/app/globals.css`; Inter and Source Serif 4 via `next/font` | Adopted |
 | User document storage | Browser only (localStorage) behind a storage interface, until accounts and server storage land | Interim |
-| Hosting / deployment | Docker containers; hosting provider TBD | Decided (Docker) |
+| Hosting / deployment | Docker (`backend/Dockerfile`, `compose.yaml`); hosting provider TBD | Adopted (Docker) |
 
 - TODO: The database is rebuilt on every container start, so user accounts are lost on restart. Choose persistent storage before real users sign up.
 - **Template source format:** Markdown.
@@ -51,7 +51,8 @@ The stack is still being decided. **Keep this section current:** when a tool, fr
 - `catalog.json` — Index of the templates in `/templates`
 - `/frontend` — Next.js web app (see `frontend/README.md`). Reads templates from `/templates` at build time and never changes them.
 
-Add `backend/` (and update this list) when backend code lands.
+- `/backend` — FastAPI API (uv project, `src/backend/`), SQLite schema in `src/backend/schema.sql`, pytest tests in `tests/`, and its `Dockerfile`
+- `compose.yaml` — Runs the backend container (`docker compose up --build`)
 
 ## Coding & Drafting Conventions
 - **Disclaimers:** Include a standard "Draft for Attorney Review — Not Legal Advice" footer on all generated document templates.
